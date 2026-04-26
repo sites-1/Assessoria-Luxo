@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessoria Morato Luxury | Brás Gold Selection</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f1d592;
+            --black: #0a0a0a;
+            --black-soft: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+        }
+
+        .container { width: 90%; max-width: 1200px; margin: auto; padding: 100px 0; }
+
+        /* --- Header & Navegação --- */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .brand { font-size: 1.5rem; color: var(--gold); font-weight: 700; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { text-decoration: none; color: var(--white); font-size: 0.8rem; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- Hero Section (Ostentação) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .hero-content h1 { font-size: 4rem; margin-bottom: 10px; color: var(--gold); text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.2rem; font-weight: 200; margin-bottom: 40px; letter-spacing: 5px; text-transform: uppercase; }
+        
+        .gold-btn {
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            color: var(--black);
+            padding: 18px 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border-radius: 0;
+            transition: 0.4s;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        .gold-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px var(--gold); }
+
+        /* --- Seção de Diferenciais (Lives) --- */
+        .live-section { background: var(--black-soft); text-align: center; }
+        .live-section h2 { color: var(--gold); font-size: 2.5rem; margin-bottom: 50px; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { padding: 50px; border: 1px solid #333; position: relative; transition: 0.3s; }
+        .feature-card:hover { border-color: var(--gold); background: #111; }
+        .feature-card h3 { margin-bottom: 20px; color: var(--gold-light); }
+        .feature-card i { font-size: 2rem; color: var(--gold); margin-bottom: 20px; display: block; }
+
+        /* --- Galeria de Peças Atacado --- */
+        .lookbook { padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); height: 500px; }
+        .look-item { background-size: cover; background-position: center; filter: grayscale(40%); transition: 0.5s; border-right: 1px solid var(--black); }
+        .look-item:hover { filter: grayscale(0%); transform: scale(1.02); z-index: 2; }
+
+        /* --- Logística e Pagamento --- */
+        .logistics { background: var(--black); border-top: 1px solid #333; }
+        .logistics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+        .log-box h2 { color: var(--gold); margin-bottom: 30px; border-left: 4px solid var(--gold); padding-left: 20px; }
+        .log-box ul { list-style: none; }
+        .log-box li { margin-bottom: 20px; font-size: 1.1rem; font-weight: 200; }
+        .log-box strong { color: var(--gold-light); display: block; font-family: 'Cinzel'; margin-bottom: 5px; }
+
+        /* --- Footer & WhatsApp --- */
+        footer { background: var(--black-soft); text-align: center; padding: 100px 0; border-top: 1px solid var(--gold); }
+        .footer-brand { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; }
+        .whatsapp-link {
+            display: inline-block;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+        .whatsapp-link:hover { background: var(--gold); color: var(--black); }
+        .copy { margin-top: 50px; font-size: 0.7rem; color: #666; letter-spacing: 2px; }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .logistics-grid, .lookbook { grid-template-columns: 1fr; height: auto; }
+            .look-item { height: 300px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="brand">MORATO LUXURY</div>
+            <ul class="nav-links">
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#logistica">Envios</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Brás Gold Selection</h1>
+            <p>Assessoria de Luxo para Donas de Lojas</p>
+            <a href="https://wa.me/5511975258256" class="gold-btn" target="_blank">Entrar no Círculo Exclusivo</a>
+        </div>
+    </section>
+
+    <section id="experiencia" class="live-section">
+        <div class="container">
+            <h2>Assessoria VIP em Tempo Real</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Lives Exclusivas</h3>
+                    <p>Assista à escolha das suas peças via live. Você decide as estampas, toca no tecido através dos nossos olhos e garante a qualidade premium da Feirinha da Madrugada.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Curadoria de Elite</h3>
+                    <p>Não compramos apenas roupas, selecionamos tendências que esgotam no seu provador. Atendimento voltado para quem busca o luxo no atacado.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Presença Estratégica</h3>
+                    <p>Estamos pessoalmente nas bancas e lojas mais disputadas do Brás, garantindo que você tenha acesso ao que há de novo antes de todo mundo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lookbook">
+        <div class="look-item" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="look-item" style="background-image: url('foto1.webp')"></div>
+        <div class="look-item" style="background-image: url('https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=500&q=80')"></div>
+        <div class="look-item" style="background-image: url('https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=500&q=80')"></div>
+    </section>
+
+    <section id="logistica" class="logistics">
+        <div class="container">
+            <div class="logistics-grid">
+                <div class="log-box">
+                    <h2>Logística Impecável</h2>
+                    <ul>
+                        <li><strong>Ônibus de Excursão</strong> Entrega direta com segurança no box do seu guia de confiança.</li>
+                        <li><strong>Correios (SEDEX/PAC)</strong> Despacho imediato com código de rastreio para todo o Brasil.</li>
+                        <li><strong>Entrega Presencial</strong> Agendamento exclusivo para retirada em pontos estratégicos de SP.</li>
+                    </ul>
+                </div>
+                <div class="log-box">
+                    <h2>Pagamento Facilitado</h2>
+                    <ul>
+                        <li><strong>PIX</strong> Instantâneo para garantir a mercadoria na hora.</li>
+                        <li><strong>Cartão de Crédito</strong> Link de pagamento seguro para parcelamento do seu estoque.</li>
+                        <li><strong>Transferência</strong> TED/DOC para contas empresariais.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-brand">MORATO LUXURY</div>
+            <p>O nível de assessoria que sua loja merece. Do Brás para o seu provador.</p>
+            
+            <a href="https://wa.me/5511975258256" class="whatsapp-link" target="_blank">
+                CONECTAR VIA WHATSAPP: (11) 97525-8256
+            </a>
+            
+            <p class="copy">© 2026 MORATO LUXURY ASSESSORIA | BRÁS - SÃO PAULO</p>
+        </div>
+    </footer>
+
+    <script>
+        // Efeito de Scroll Suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Revelar elementos ao rolar
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '10px 5%';
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                header.style.padding = '20px 5%';
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
